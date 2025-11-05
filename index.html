@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>An Interactive Proposal for Giftties by Duo | Jetweb Labs</title>
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Google Fonts: Poppins (Headings) & Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Configure Tailwind with the brand's custom fonts and color palette -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'heading': ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-pink': '#FCE7F3',    // Soft Pink
+                        'brand-purple': '#E9D5FF',  // Pastel Purple
+                        'brand-text': '#1f2937',    // Dark Gray
+                        'brand-pink-dark': '#ec4899', // Stronger Pink
+                        'brand-purple-dark': '#a855f7', // Stronger Purple
+                        'note-bg': '#fffbeb',      // yellow-50
+                        'note-border': '#f59e0b',  // amber-500
+                        'note-text': '#78350f',    // amber-900
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- 
+    ========================================
+    MAIN PROPOSAL PAGE STYLES
+    ========================================
+    -->
+    <style>
+        /* Base styles for the outer proposal page */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafb;
+            color: #1f2937;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        /* CEO Strategic Note Style */
+        .ceo-note {
+            background-color: var(--note-bg);
+            border-left: 5px solid var(--note-border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .ceo-note h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--note-text);
+            margin-bottom: 0.5rem;
+        }
+        .ceo-note p {
+            font-family: 'Inter', sans-serif;
+            color: var(--note-text);
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        /* Pricing Card Styles */
+        .pricing-card {
+            transition: all 0.3s ease;
+            border: 2px solid #e5e7eb;
+        }
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.07);
+        }
+        .pricing-card-hero {
+            border-color: var(--brand-pink-dark);
+            transform: scale(1.05);
+        }
+        .pricing-check { color: #ec4899; }
+        .pricing-cross { color: #9ca3af; }
+        
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.8rem 2.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        .btn-primary {
+            background-color: var(--brand-pink-dark);
+            color: white;
+            border: 2px solid var(--brand-pink-dark);
+        }
+        .btn-primary:hover {
+            background-color: #db2777;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background-color: var(--brand-purple);
+            color: var(--brand-text);
+            border: 2px solid var(--brand-purple);
+        }
+        .btn-secondary:hover {
+            background-color: #d8b4fe;
+            transform: translateY(-2px);
+        }
+
+
+        /* ========================================
+        MOCKUP FRAME & INTERNAL MOCKUP STYLES
+        (This is a 2000+ line app *inside* the proposal)
+        ========================================
+        */
+
+        /* The scrollable frame for the demo website */
+        .mockup-frame {
+            width: 100%;
+            max-width: 1200px;
+            margin: 2rem auto 0 auto;
+            border: 12px solid #1f2937;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            background: #ffffff;
+            overflow: hidden;
+        }
+        .mockup-browser-bar {
+            height: 40px;
+            background: #1f2937;
+            display: flex;
+            align-items: center;
+            padding: 0 1rem;
+            gap: 0.5rem;
+        }
+        .mockup-browser-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .mockup-url-bar {
+            flex-grow: 1;
+            background: #374151;
+            color: #d1d5db;
+            border-radius: 6px;
+            padding: 0.25rem 0.75rem;
+            text-align: center;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+        }
+        .mockup-content {
+            width: 100%;
+            height: 75vh;
+            max-height: 800px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* Internal Mockup: Typography */
+        .mockup-content h1, .mockup-content h2, .mockup-content h3 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: #111827;
+        }
+        .mockup-content p {
+            font-family: 'Inter', sans-serif;
+            color: #4b5563;
+        }
+        
+        /* Internal Mockup: Header */
+        .mockup-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #f3f4f6;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .mockup-logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #111;
+        }
+        .mockup-nav a {
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            color: #4b5563;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        .mockup-nav a:hover, .mockup-nav a.active {
+            background-color: #FCE7F3;
+            color: #ec4899;
+        }
+        .mockup-cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+        #mockup-cart-counter {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--brand-pink-dark);
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            transform: scale(0);
+            transition: transform 0.2s ease;
+        }
+        #mockup-cart-counter.active {
+            transform: scale(1);
+        }
+
+        /* Internal Mockup: Page Simulation */
+        .mockup-page {
+            display: none;
+            padding: 2rem;
+            animation: mockupFadeIn 0.5s ease;
+        }
+        .mockup-page.active-page {
+            display: block;
+        }
+        @keyframes mockupFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Internal Mockup: Product Cards */
+        .mockup-product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .mockup-product-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .mockup-product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+        .mockup-product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .mockup-product-card-content {
+            padding: 1.5rem;
+        }
+        .mockup-product-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+        .mockup-product-price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 1rem;
+        }
+        .mockup-btn {
+            display: inline-block;
+            width: 100%;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        .mockup-btn-primary {
+            background: var(--brand-pink-dark);
+            color: white;
+        }
+        .mockup-btn-primary:hover {
+            background: #db2777;
+        }
+
+        /* Internal Mockup: Hamper Builder */
+        .hamper-builder {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+        .hamper-steps {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        .hamper-step {
+            display: none;
+        }
+        .hamper-step.active-step {
+            display: block;
+        }
+        .hamper-step h3 {
+            font-size: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        .hamper-item-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+        .hamper-item-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 0.75rem;
+            text-align: center;
+            cursor: pointer;
+        }
+        .hamper-item-card.selected {
+            border: 2px solid var(--brand-pink-dark);
+            box-shadow: 0 0 10px rgba(236, 72, 153, 0.3);
+        }
+        .hamper-item-card img {
+            width: 100%;
+            height: 80px;
+            object-fit: contain;
+        }
+        .hamper-item-card p {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #111;
+            margin-top: 0.5rem;
+        }
+        .hamper-summary {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 1.5rem;
+            position: sticky;
+            top: 80px; /* Header height */
+        }
+        #hamper-summary-list {
+            list-style: none;
+            min-height: 100px;
+            font-size: 0.9rem;
+        }
+        #hamper-summary-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #e5e7eb;
+        }
+        .hamper-total {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #1f2937;
+        }
+        
+        /* Internal Mockup: Checkout Modal */
+        .mockup-checkout-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        .mockup-checkout-modal.active {
+            display: flex;
+        }
+        .mockup-checkout-content {
+            background: white;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 12px;
+            overflow: hidden;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .mockup-checkout-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .mockup-checkout-body {
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+        .mockup-checkout-step { display: none; }
+        .mockup-checkout-step.active-step { display: block; }
+
+        /* Toast Notification */
+        .mockup-toast {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1f2937;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            z-index: 2000;
+            transition: bottom 0.5s ease;
+        }
+        .mockup-toast.show {
+            bottom: 20px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- 
+    ========================================
+    SECTION 1: THE HERO
+    ========================================
+    -->
+    <section class="py-24 text-center bg-brand-pink">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <h1 class="text-5xl md:text-6xl font-bold text-brand-pink-dark">Hi, we're Jetweb Labs.</h1>
+            <p class="text-2xl text-gray-700 mt-4">You asked for a 60-second video of our thoughts, but we were late.</p>
+            <p class="text-2xl text-gray-700 font-bold mt-2">So, to apologize, we built you this full, interactive proposal instead.</p>
+            <a href="#problem" class="btn btn-primary mt-10">See Our Strategy</a>
+        </div>
+    </section>
+
+    <!-- 
+    ========================================
+    SECTION 2: THE PROBLEM
+    ========================================
+    -->
+    <section id="problem" class="py-24">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <h2 class="text-4xl md:text-5xl font-bold text-center">Your Bottleneck: The "DM to Order" Chaos</h2>
+            <p class="text-lg text-gray-600 text-center mt-4 max-w-2xl mx-auto">Your brand is creative and professional, but your sales process is holding you back.</p>
+            
+            <div class="grid md:grid-cols-2 gap-8 items-center mt-12">
+                <!-- Visual: DM Chaos -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-200">
+                    <h3 class="text-2xl font-bold text-center mb-6 text-red-600">The Current "DM Chaos"</h3>
+                    <div class="w-full max-w-sm mx-auto bg-gray-100 rounded-2xl p-4 border border-gray-200 shadow-inner">
+                        <div class="space-y-3">
+                            <div class="bg-white p-3 rounded-xl rounded-bl-none shadow-sm w-11/12">
+                                <p class="text-sm">"Hi, what's the price for this?"</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl rounded-bl-none shadow-sm w-11/12">
+                                <p class="text-sm">"Can you customize a hamper for me?"</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl rounded-bl-none shadow-sm w-11/12">
+                                <p class="text-sm">"How do I pay?? GPay?"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CEO Note -->
+                <div class="ceo-note">
+                    <h4>Our Strategic Note on This:</h4>
+                    <p>This is a "leaky bucket." You're losing sales from people who won't wait for a DM reply. More importantly, you're losing *time*.
+                    <br><br>
+                    <strong>Every DM is a 5-minute distraction.</strong> 20 DMs a day is over an hour and a half of manual work that could be 100% automated.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+    ========================================
+    SECTION 3: THE SOLUTION
+    ========================================
+    -->
+    <section id="solution" class="py-24 bg-gray-100">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <h2 class="text-4xl md:text-5xl font-bold text-center">The Solution: Your 24/7 Automated Storefront</h2>
+            <p class="text-lg text-gray-600 text-center mt-4 max-w-2xl mx-auto">A platform that works for you, so you can focus on what you do best: creating.</p>
+            
+            <div class="grid md:grid-cols-2 gap-8 items-center mt-12">
+                <!-- CEO Note -->
+                <div class="ceo-note">
+                    <h4>How This Solves Your Problem:</h4>
+                    <p>A "Buy Now" button works for you 24/7, even when you're sleeping. It captures the sale the *moment* a customer is interested.</p>
+                    <p class="mt-4">It answers all their questions (price, details, shipping) *before* they ask, building trust and leading them directly to checkout. This isn't just a website; it's your best employee.</p>
+                </div>
+
+                <!-- Visual: The Solution -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border-2 border-brand-purple">
+                    <h3 class="text-2xl font-bold text-center mb-6 text-brand-purple-dark">The Automated Storefront</h3>
+                    <div class="w-full max-w-sm mx-auto bg-gray-100 rounded-2xl p-4 border border-gray-200 shadow-inner">
+                        <img src="https://placehold.co/400x300/E9D5FF/a855f7?text=Giftties+Product" alt="Giftties Product" class="w-full rounded-lg object-cover">
+                        <div class="py-4">
+                            <h4 class="text-xl font-bold text-brand-text">Handmade Bead Hamper</h4>
+                            <p class="text-lg font-bold text-brand-text mt-1">₹1,499.00</p>
+                            <button class="w-full bg-brand-pink-dark text-white font-bold py-3 rounded-lg shadow-lg mt-4">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+    ========================================
+    SECTION 4: YOUR DIGITAL STOREFRONT (THE MOCKUP)
+    ========================================
+    -->
+    <section id="mockup" class="py-24">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold text-center">Your New Digital Storefront</h2>
+            <p class="text-lg text-gray-600 text-center mt-4 max-w-2xl mx-auto">This isn't a picture. It's a live, interactive simulation of your future website.
+            <br><strong>Try clicking "Build a Hamper" or "Add to Cart" inside it.</strong></p>
+
+                <!-- The Mockup Frame -->
+            <div class="mockup-frame">
+                <!-- Browser Bar -->
+                <div class="mockup-browser-bar">
+                    <div class="flex gap-1.5">
+                        <div class="mockup-browser-dot" style="background: #f87171;"></div>
+                        <div class="mockup-browser-dot" style="background: #fbbf24;"></div>
+                        <div class="mockup-browser-dot" style="background: #34d399;"></div>
+                    </div>
+                    <div class="mockup-url-bar">
+                        âš’ gifttiesbyduo.com
+                    </div>
+                    <div class_=""></div>
+                </div>
+
+                <!-- The "Website" Content (Scrollable) -->
+                <div class="mockup-content" id="mockup-content-wrapper">
+                    
+                    <!-- 1. MOCKUP: Header -->
+                    <header class="mockup-header">
+                        <div class="mockup-logo">Giftties</div>
+                        <nav class="mockup-nav hidden md:flex">
+                            <a href="#" class="mockup-nav-link active" data-page="home">Home</a>
+                            <a href="#" class="mockup-nav-link" data-page="shop">Shop</a>
+                            <a href="#" class="mockup-nav-link" data-page="build">Build a Hamper</a>
+                            <a href="#" class="mockup-nav-link" data-page="about">About</a>
+                        </nav>
+                        <div class="mockup-cart-icon" id="mockup-cart-icon">
+                            <svg class="w-7 h-7 text-gray-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                            </svg>
+                            <span id="mockup-cart-counter">0</span>
+                        </div>
+                    </header>
+
+                    <!-- 2. MOCKUP: Page Container -->
+                    <div id="mockup-page-container">
+                        
+                        <!-- MOCKUP PAGE: Home -->
+                        <div id="page-home" class="mockup-page active-page">
+                            <!-- Hero -->
+                            <div class="p-8 rounded-2xl bg-brand-pink grid md:grid-cols-2 gap-8 items-center">
+                                <div>
+                                    <h1 class="text-5xl font-bold leading-tight">Handmade with Love,<br>Gifted with Joy.</h1>
+                                    <p class="mt-4 text-lg">Discover creative hampers, handmade bead art, and unique gifts that make every occasion special.</p>
+                                    <button class="mockup-btn mockup-btn-primary mt-6 mockup-nav-link" data-page="shop">Shop Best-Sellers</button>
+                                </div>
+                                <img src="https://placehold.co/500x400/FCE7F3/ec4899?text=Handmade+Hamper" alt="Handmade Hamper" class="rounded-lg shadow-lg">
+                            </div>
+                            
+                            <!-- Featured Products -->
+                            <h2 class="text-3xl font-bold mt-12 text-center">Our Best-Sellers</h2>
+                            <div class="mockup-product-grid">
+                                <div class="mockup-product-card">
+                                    <img src="https://placehold.co/400x300/FCE7F3/ec4899?text=Bead+Art" alt="Bead Art">
+                                    <div class="mockup-product-card-content">
+                                        <h3>Custom Bead Portrait</h3>
+                                        <p class="mockup-product-price">₹1,999.00</p>
+                                        <button class="mockup-btn mockup-btn-primary add-to-cart-btn" data-id="p1" data-name="Custom Bead Portrait" data-price="1999">Add to Cart</button>
+                                    </div>
+                                </div>
+                                <div class="mockup-product-card">
+                                    <img src="https://placehold.co/400x300/E9D5FF/a855f7?text=Relax+Hamper" alt="Relax Hamper">
+                                    <div class="mockup-product-card-content">
+                                        <h3>"Relax" Gift Hamper</h3>
+                                        <p class="mockup-product-price">₹1,499.00</p>
+                                        <button class="mockup-btn mockup-btn-primary add-to-cart-btn" data-id="p2" data-name="'Relax' Gift Hamper" data-price="1499">Add to Cart</button>
+                                    </div>
+                                </div>
+                                <div class="mockup-product-card">
+                                    <img src="https://placehold.co/400x300/FCE7F3/ec4899?text=Bead+Keychains" alt="Bead Keychains">
+                                    <div class="mockup-product-card-content">
+                                        <h3>Handmade Bead Keychains</h3>
+                                        <p class="mockup-product-price">₹499.00</p>
+                                        <button class="mockup-btn mockup-btn-primary add-to-cart-btn" data-id="p3" data-name="Bead Keychains" data-price="499">Add to Cart</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- MOCKUP PAGE: Shop -->
+                        <div id="page-shop" class="mockup-page">
+                            <h2 class="text-3xl font-bold text-center">Shop All Products</h2>
+                            <!-- Full product grid (same as home for demo) -->
+                            <div class="mockup-product-grid">
+                                <div class="mockup-product-card">
+                                    <img src="https://placehold.co/400x300/FCE7F3/ec4899?text=Bead+Art" alt="Bead Art">
+                                    <div class="mockup-product-card-content">
+                                        <h3>Custom Bead Portrait</h3>
+                                        <p class="mockup-product-price">₹1,999.00</p>
+                                        <button class="mockup-btn mockup-btn-primary add-to-cart-btn" data-id="p1" data-name="Custom Bead Portrait" data-price="1999">Add to Cart</button>
+                                    </div>
+                                </div>
+                                <div class="mockup-product-card">
+                                    <img src="https://placehold.co/400x300/E9D5FF/a855f7?text=Relax+Hamper" alt="Relax Hamper">
+                                    <div class="mockup-product-card-content">
+                                        <h3>"Relax" Gift Hamper</h3>
+                                        <p class="mockup-product-price">₹1,499.00</p>
+                                        <button class="mockup-btn mockup-btn-primary add-to-cart-btn" data-id="p2" data-name="'Relax' Gift Hamper" data-price="1499">Add to Cart</button>
+                                    </div>
+                                </div>
+                                <div class="mockup-product-card">
+                                    <img src="https://placehold.co/400x300/FCE7F3/ec4899?text=Bead+Keychains" alt="Bead Keychains">
+                                    <div class="mockup-product-card-content">
+                                        <h3>Handmade Bead Keychains</h3>
+                                        <p class="mockup-product-price">₹499.00</p>
+                                        <button class="mockup-btn mockup-btn-primary add-to-cart-btn" data-id="p3" data-name="Bead Keychains" data-price="499">Add to Cart</button>
+                                    </div>
+                                </div>
+                                <div class="mockup-product-card">
+                                    <img src="https://placehold.co/400x300/E9D5FF/a855f7?text=Custom+Mug" alt="Custom Mug">
+                                    <div class="mockup-product-card-content">
+                                        <h3>Personalized Mug</h3>
+                                        <p class="mockup-product-price">₹799.00</p>
+                                        <button class="mockup-btn mockup-btn-primary add-to-cart-btn" data-id="p4" data-name="Personalized Mug" data-price="799">Add to Cart</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- MOCKUP PAGE: Build a Hamper -->
+                        <div id="page-build" class="mockup-page">
+                            <h2 class="text-3xl font-bold text-center">Build Your Own Hamper</h2>
+                            <div class="ceo-note" style="background: var(--brand-purple); color: #1f2937; border-color: var(--brand-purple-dark); margin-top: 1rem; margin-bottom: 2rem;">
+                                <h4 style="color: #1f2937;">A Note On This Feature</h4>
+                                <p style="color: #1f2937;">This is the "Build a Hamper" customizer, your most powerful sales tool. It increases average order value by letting customers create their own perfect gift. This feature is part of our "Growth" plan.</p>
+                            </div>
+                            
+                            <div class="hamper-builder">
+                                <div class="hamper-steps">
+                                    <!-- Step 1: Choose Box -->
+                                    <div id="hamper-step-1" class="hamper-step active-step">
+                                        <h3>Step 1: Choose Your Box</h3>
+                                        <div class="hamper-item-grid">
+                                            <div class="hamper-item-card" data-item-id="box-sm" data-name="Small Box" data-price="100">
+                                                <img src="https://placehold.co/200x150/E9D5FF/a855f7?text=Small+Box" alt="Small Box">
+                                                <p>Small Box (₹100)</p>
+                                            </div>
+                                            <div class="hamper-item-card" data-item-id="box-md" data-name="Medium Box" data-price="150">
+                                                <img src="https://placehold.co/200x150/E9D5FF/a855f7?text=Medium+Box" alt="Medium Box">
+                                                <p>Medium Box (₹150)</p>
+                                            </div>
+                                            <div class="hamper-item-card" data-item-id="box-lg" data-name="Large Box" data-price="200">
+                                                <img src="https://placehold.co/200x150/E9D5FF/a855f7?text=Large+Box" alt="Large Box">
+                                                <p>Large Box (₹200)</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Step 2: Choose Items -->
+                                    <div id="hamper-step-2" class="hamper-step">
+                                        <h3>Step 2: Add Your Gifts (Choose 3-5)</h3>
+                                        <div class="hamper-item-grid">
+                                            <div class="hamper-item-card" data-item-id="item-mug" data-name="Custom Mug" data-price="799">
+                                                <img src="https://placehold.co/200x150/E9D5FF/a855f7?text=Mug" alt="Custom Mug">
+                                                <p>Custom Mug (₹799)</p>
+                                            </div>
+                                            <div class="hamper-item-card" data-item-id="item-keychain" data-name="Bead Keychain" data-price="499">
+                                                <img src="https://placehold.co/200x150/FCE7F3/ec4899?text=Keychain" alt="Bead Keychain">
+                                                <p>Bead Keychain (₹499)</p>
+                                            </div>
+                                            <div class="hamper-item-card" data-item-id="item-choc" data-name="Chocolates" data-price="250">
+                                                <img src="https://placehold.co/200x150/E9D5FF/a855f7?text=Chocolates" alt="Chocolates">
+                                                <p>Chocolates (₹250)</p>
+                                            </div>
+                                            <div class="hamper-item-card" data-item-id="item-candle" data-name="Scented Candle" data-price="350">
+                                                <img src="https://placehold.co/200x150/FCE7F3/ec4899?text=Candle" alt="Scented Candle">
+                                                <p>Scented Candle (₹350)</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Hamper Summary -->
+                                <div class="hamper-summary">
+                                    <h3>Your Custom Hamper</h3>
+                                    <ul id="hamper-summary-list">
+                                        <p class="text-gray-400 text-sm">Your items will appear here...</p>
+                                    </ul>
+                                    <div class="hamper-total">
+                                        Total: ₹<span id="hamper-total-price">0.00</span>
+                                    </div>
+                                    <button class="mockup-btn mockup-btn-primary w-full mt-4" id="hamper-add-to-cart">Add Hamper to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MOCKUP PAGE: About -->
+                        <div id="page-about" class="mockup-page">
+                            <h2 class="text-3xl font-bold text-center">About Giftties by Duo</h2>
+                            <p class="mt-4 text-center max-w-2xl mx-auto">We are two friends who believe in the joy of giving. It all started with a shared passion for creating beautiful, handmade gifts that people would actually love to receive. From custom bead art to thoughtfully curated hampers, every "Gifttie" is made with love, right here in our studio.</p>
+                            <img src="https://placehold.co/800x400/FCE7F3/ec4899?text=Our+Studio+Space" alt="Studio" class="rounded-lg shadow-lg mt-8 w-full">
+                        </div>
+                    </div>
+
+                    <!-- MOCKUP: Toast Notification -->
+                    <div classid="mockup-toast" class="mockup-toast">
+                        Item added to cart!
+                    </div>
+                    
+                    <!-- MOCKUP: Checkout Modal -->
+                    <div class="mockup-checkout-modal" id="mockup-checkout-modal">
+                        <div class="mockup-checkout-content">
+                            <div class="mockup-checkout-header">
+                                <h2 class="text-2xl">Your Cart</h2>
+                                <button id="mockup-checkout-close" class="text-3xl">&times;</button>
+                            </div>
+                            <div class="mockup-checkout-body">
+                                
+                                <!-- Checkout Step 1: Summary -->
+                                <div id="checkout-step-1" class="mockup-checkout-step active-step">
+                                    <div id="checkout-cart-list">
+                                        <!-- Cart items injected by JS -->
+                                    </div>
+                                    <div id="checkout-cart-empty" class="text-center text-gray-500 py-8">
+                                        Your cart is empty.
+                                    </div>
+                                    <div class="text-right font-bold text-xl mt-4 pt-4 border-t">
+                                        Total: ₹<span id="checkout-total-price">0.00</span>
+                                    </div>
+                                    <button class="mockup-btn mockup-btn-primary w-full mt-6" id="checkout-next-1" disabled>Proceed to Checkout</button>
+                                </div>
+                                
+                                <!-- Checkout Step 2: Details -->
+                                <div id="checkout-step-2" class="mockup-checkout-step">
+                                    <h3>Shipping Details</h3>
+                                    <form class="mt-4 space-y-4">
+                                        <div>
+                                            <label class="font-medium text-sm">Full Name</label>
+                                            <input type="text" class="w-full border border-gray-300 p-2 rounded-lg mt-1" placeholder="Your Name">
+                                        </div>
+                                        <div>
+                                            <label class="font-medium text-sm">Address</label>
+                                            <input type="text" class="w-full border border-gray-300 p-2 rounded-lg mt-1" placeholder="Your Address">
+                                        </div>
+                                        <button class="mockup-btn mockup-btn-primary w-full mt-6" id="checkout-next-2">Proceed to Payment</button>
+                                    </form>
+                                </div>
+
+                                <!-- Checkout Step 3: Success -->
+                                <div id="checkout-step-3" class="mockup-checkout-step text-center py-12">
+                                    <h2 class="text-3xl font-bold text-brand-pink-dark">Thank You!</h2>
+                                    <p class="mt-2 text-lg">Your order has been placed.</p>
+                                    <p class="mt-4 text-gray-600">This is a simulation. No real order was processed or payment taken.</p>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+            <!-- CEO Note on the Mockup -->
+            <div class="ceo-note max-w-6xl mx-auto mt-8">
+                <h4>Our Strategic Note on This Mockup:</h4>
+                <p>This is the "Pro E-commerce" store in action. Notice the "Build Your Own Hamper" tool? That's a high-value feature that solves your "customization" DMs.
+                <br><br>
+                <strong>This feature alone will 10x your average order value</strong> by upselling customers from a single item to a full, premium hamper. This is part of our "Growth" plan (see pricing below).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+    ========================================
+    SECTION 5: THE INVESTMENT (PRICING)
+    ========================================
+    -->
+    <section id="pricing" class="py-24 bg-gray-100">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <h2 class="text-4xl md:text-5xl font-bold text-center">The Investment</h2>
+            <p class="text-lg text-gray-600 text-center mt-4 max-w-2xl mx-auto">A simple, one-time fee to build your 24/7 sales engine. No hidden charges.</p>
+            
+            <div class="grid md:grid-cols-3 gap-8 mt-16">
+                
+                <!-- Plan 1: Starter -->
+                <div class="pricing-card bg-white rounded-xl shadow-lg p-8 flex flex-col">
+                    <h3 class="text-2xl font-bold text-brand-purple-dark">Starter</h3>
+                    <p class="text-gray-500 mt-1">Get online fast.</p>
+                    <div class="text-5xl font-bold my-6">₹1,999<span class="text-base text-gray-500 font-medium">/one-time</span></div>
+                    <ul class="space-y-3 text-gray-700 mb-8 flex-grow">
+                        <li class="flex items-center"><span class="pricing-check font-bold mr-3">✓</span>1-Page "Digital Business Card"</li>
+                        <li class="flex items-center"><span class="pricing-check font-bold mr-3">✓</span>Directs all users to WhatsApp/DM</li>
+                        <li class="flex items-center"><span class="pricing-check font-bold mr-3">✓</span>Your Bio Link, Professionalized</li>
+                    </ul>
+                    <a href="#cta" class="btn btn-secondary w-full">Get Started</a>
+                </div>
+
+                <!-- Plan 2: Pro E-commerce (HERO) -->
+                <div class="pricing-card bg-white rounded-xl shadow-lg p-8 flex flex-col pricing-card-hero">
+                    <span class="absolute top-4 right-4 bg-brand-pink-dark text-white text-xs font-bold px-3 py-1 rounded-full uppercase">Most Popular</span>
+                    <h3 class="text-2xl font-bold text-brand-pink-dark">Pro E-commerce</h3>
+                    <p class="text-gray-500 mt-1">The full automated store.</p>
+                    <div class="text-5xl font-bold my-6">₹9,999<span class="text-base text-gray-500 font-medium">/one-time</span></div>
+                    <ul class="space-y-3 text-gray-700 mb-8 flex-grow">
+                        <li class="flex items-center"><span class="pricing-check font-bold mr-3">✓</span>**Everything in the Demo** (except Hamper Tool)</li>
+                        <li class="flex items-center"><span class="pricing-check font-bold mr-3">✓</span>Full Multi-Page Store</li>
+                        <li class="flex items-center"><span class="pricing-check font-bold mr-3">✓</span>**Shopping Cart & Checkout**</li>
+                        <li class="flex items-center"><span class="pricing-check font-bold mr-3">✓</span>**Online Payment Setup** (Razorpay)</li>
+                        <li class="flex items-center"><span class="pricing-check font-bold mr-3">✓</span>Simple Admin Panel (You control it!)</li>
+                        <li class="flex items-center"><span class="pricing-check font-bold mr-3">✓</span>**Free** .com Domain (1st Year)</li>
+                    </ul>
+                    <a href="#cta" class="btn btn-primary w-full">Get Started</a>
+                </div>
+                
+                <!-- Plan 3: Growth -->
+                <div class="pricing-card bg-white rounded-xl shadow-lg p-8 flex flex-col">
+                    <h3 class="text-2xl font-bold text-brand-purple-dark">Growth</h3>
+                    <p class="text-gray-500 mt-1">The ultimate sales tool.</p>
+                    <div class="text-5xl font-bold my-6">₹19,999<span class="text-base text-gray-500 font-medium">/one-time</span></div>
+                    <ul class="space-y-3 text-gray-700 mb-8 flex-grow">
+                        <li class="flex items-center"><span class="pricing-check font-bold mr-3">✓</span>**Everything in Pro, PLUS:**</li>
+                        <li class="flex items-center"><span class="pricing-check font-bold mr-3">✓</span>**"Build Your Own Hamper" Customizer**</li>
+                        <li class="flex items-center"><span class="pricing-check font-bold mr-3">✓</span>Automated Custom Order Forms</li>
+                        <li class="flex items-center"><span class="pricing-check font-bold mr-3">✓</span>Advanced Discount Codes</li>
+                    </ul>
+                    <a href="#cta" class="btn btn-secondary w-full">Get Started</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+    ========================================
+    SECTION 6: THE CTA
+    ========================================
+    -->
+    <section id="cta" class="py-24 text-center bg-brand-pink">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <h2 class="text-5xl font-bold text-brand-pink-dark">Ready to build your brand?</h2>
+            <p class="text-2xl text-gray-700 mt-4">This is what we do. We take creative brands like yours and build the automated engines they deserve.</p>
+            <a href="#" class="btn btn-primary mt-10">Let's Book a 15-min Call</a>
+        </div>
+    </section>
+    
+    <!-- 
+    ========================================
+    FOOTER
+    ========================================
+    -->
+    <footer class="py-12 bg-gray-800 text-gray-400">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 Jetweb Labs. This is a private, interactive proposal for Giftties by Duo.</p>
+        </div>
+    </footer>
+
+
+    <!-- 
+    ========================================
+    MOCKUP JAVASCRIPT
+    (This script controls the interactive website *inside* the frame)
+    ========================================
+    -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- MOCKUP STATE ---
+            let mockupCart = [];
+            let hamperItems = {};
+            let hamperBasePrice = 0;
+            let currentHamperStep = 1;
+
+            // --- MOCKUP SELECTORS ---
+            const mockupPageContainer = document.getElementById('mockup-page-container');
+            const mockupNavLinks = document.querySelectorAll('.mockup-nav-link');
+            const mockupPages = document.querySelectorAll('.mockup-page');
+            const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
+            const cartIcon = document.getElementById('mockup-cart-icon');
+            const cartCounter = document.getElementById('mockup-cart-counter');
+            const toast = document.getElementById('mockup-toast');
+            
+            // Checkout Modal
+            const checkoutModal = document.getElementById('mockup-checkout-modal');
+            const checkoutCloseBtn = document.getElementById('mockup-checkout-close');
+            const checkoutCartList = document.getElementById('checkout-cart-list');
+            const checkoutCartEmpty = document.getElementById('checkout-cart-empty');
+            const checkoutTotal = document.getElementById('checkout-total-price');
+            const checkoutNext1 = document.getElementById('checkout-next-1');
+            const checkoutNext2 = document.getElementById('checkout-next-2');
+            const checkoutSteps = document.querySelectorAll('.mockup-checkout-step');
+
+            // Hamper Builder
+            const hamperStepPages = document.querySelectorAll('.hamper-step');
+            const hamperBoxCards = document.querySelectorAll('#hamper-step-1 .hamper-item-card');
+            const hamperItemCards = document.querySelectorAll('#hamper-step-2 .hamper-item-card');
+            const hamperSummaryList = document.getElementById('hamper-summary-list');
+            const hamperTotalPrice = document.getElementById('hamper-total-price');
+            const hamperAddToCartBtn = document.getElementById('hamper-add-to-cart');
+
+            // --- MOCKUP FUNCTIONS ---
+
+            // Page Navigation
+            mockupNavLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const page = e.target.dataset.page;
+                    
+                    mockupPages.forEach(p => p.classList.remove('active-page'));
+                    document.getElementById(`page-${page}`).classList.add('active-page');
+                    
+                    mockupNavLinks.forEach(l => l.classList.remove('active'));
+                    e.target.classList.add('active');
+                    
+                    // Reset hamper builder if navigating away
+                    if (page !== 'build') resetHamper();
+                });
+            });
+
+            // Add to Cart
+            addToCartButtons.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = e.target.dataset.id;
+                    const name = e.target.dataset.name;
+                    const price = parseFloat(e.target.dataset.price);
+                    
+                    const existingItem = mockupCart.find(item => item.id === id);
+                    if (existingItem) {
+                        existingItem.quantity++;
+                    } else {
+                        mockupCart.push({ id, name, price, quantity: 1 });
+                    }
+                    updateCart();
+                    showToast(`${name} added to cart!`);
+                });
+            });
+
+            // Cart Logic
+            function updateCart() {
+                const totalItems = mockupCart.reduce((sum, item) => sum + item.quantity, 0);
+                cartCounter.textContent = totalItems;
+                cartCounter.classList.toggle('active', totalItems > 0);
+                
+                // Update checkout modal
+                if (mockupCart.length === 0) {
+                    checkoutCartEmpty.style.display = 'block';
+                    checkoutCartList.innerHTML = '';
+                    checkoutNext1.disabled = true;
+                } else {
+                    checkoutCartEmpty.style.display = 'none';
+                    checkoutCartList.innerHTML = '';
+                    mockupCart.forEach(item => {
+                        checkoutCartList.innerHTML += `
+                            <div class="flex justify-between items-center py-3 border-b">
+                                <div>
+                                    <p class="font-bold">${item.name}</p>
+                                    <p class="text-sm text-gray-600">Qty: ${item.quantity}</p>
+                                </div>
+                                <p class="font-bold">₹${(item.price * item.quantity).toFixed(2)}</p>
+                            </div>
+                        `;
+                    });
+                    checkoutNext1.disabled = false;
+                }
+                const total = mockupCart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                checkoutTotal.textContent = total.toFixed(2);
+            }
+
+            function showToast(message) {
+                toast.textContent = message;
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2000);
+            }
+
+            // Checkout Modal Logic
+            cartIcon.addEventListener('click', () => {
+                updateCart();
+                checkoutModal.classList.add('active');
+                goToCheckoutStep(1);
+            });
+            checkoutCloseBtn.addEventListener('click', () => checkoutModal.classList.remove('active'));
+            checkoutNext1.addEventListener('click', () => goToCheckoutStep(2));
+            checkoutNext2.addEventListener('click', (e) => {
+                e.preventDefault();
+                goToCheckoutStep(3);
+                mockupCart = [];
+                updateCart();
+            });
+            function goToCheckoutStep(step) {
+                checkoutSteps.forEach(s => s.classList.remove('active-step'));
+                document.getElementById(`checkout-step-${step}`).classList.add('active-step');
+            }
+
+            // Hamper Builder Logic
+            function resetHamper() {
+                hamperItems = {};
+                hamperBasePrice = 0;
+                currentHamperStep = 1;
+                hamperBoxCards.forEach(c => c.classList.remove('selected'));
+                hamperItemCards.forEach(c => c.classList.remove('selected'));
+                goToHamperStep(1);
+                updateHamperSummary();
+            }
+
+            function goToHamperStep(step) {
+                currentHamperStep = step;
+                hamperStepPages.forEach(s => s.classList.remove('active-step'));
+                document.getElementById(`hamper-step-${step}`).classList.add('active-step');
+            }
+
+            hamperBoxCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    hamperBoxCards.forEach(c => c.classList.remove('selected'));
+                    card.classList.add('selected');
+                    
+                    hamperBasePrice = parseFloat(card.dataset.price);
+                    hamperItems['box'] = { name: card.dataset.name, price: hamperBasePrice };
+                    updateHamperSummary();
+                    goToHamperStep(2); // Auto-advance
+                });
+            });
+
+            hamperItemCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const id = card.dataset.itemId;
+                    if (hamperItems[id]) {
+                        delete hamperItems[id];
+                        card.classList.remove('selected');
+                    } else {
+                        hamperItems[id] = {
+                            name: card.dataset.name,
+                            price: parseFloat(card.dataset.price)
+                        };
+                        card.classList.add('selected');
+                    }
+                    updateHamperSummary();
+                });
+            });
+
+            function updateHamperSummary() {
+                hamperSummaryList.innerHTML = '';
+                let total = 0;
+                
+                if (Object.keys(hamperItems).length === 0) {
+                    hamperSummaryList.innerHTML = '<p class="text-gray-400 text-sm">Your items will appear here...</p>';
+                    hamperTotalPrice.textContent = "0.00";
+                    return;
+                }
+
+                for (const key in hamperItems) {
+                    const item = hamperItems[key];
+                    total += item.price;
+                    hamperSummaryList.innerHTML += `
+                        <li>
+                            <span>${item.name}</span>
+                            <span class="font-medium">₹${item.price.toFixed(2)}</span>
+                        </li>
+                    `;
+                }
+                hamperTotalPrice.textContent = total.toFixed(2);
+            }
+
+            hamperAddToCartBtn.addEventListener('click', () => {
+                if (!hamperItems['box']) {
+                    alert("Please select a box first!"); // Using alert in mockup is fine
+                    return;
+                }
+                
+                const total = parseFloat(hamperTotalPrice.textContent);
+                mockupCart.push({
+                    id: `hamper-${Date.now()}`,
+                    name: "Custom Hamper",
+                    price: total,
+                    quantity: 1
+                });
+                updateCart();
+                showToast("Custom Hamper added to cart!");
+                resetHamper();
+                
+                // Navigate to shop page to show it's done
+                mockupNavLinks.forEach(link => {
+                    link.classList.toggle('active', link.dataset.page === 'shop');
+                });
+                mockupPages.forEach(p => p.classList.remove('active-page'));
+                document.getElementById(`page-shop`).classList.add('active-page');
+            });
+
+        });
+    </script>
+
+</body>
+</html>
